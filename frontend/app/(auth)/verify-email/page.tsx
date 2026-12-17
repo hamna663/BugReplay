@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BrandLogo, Button } from "@/components/ui/Primitives";
+import { Icon } from "@/components/ui/Icon";
 
 export default function VerifyEmailPage() {
   const router = useRouter();
@@ -42,7 +43,7 @@ export default function VerifyEmailPage() {
 
   return (
     <div className="glass-elevated mx-auto w-full max-w-[460px] rounded-3xl p-8 text-center sm:p-11">
-      <div className="flex justify-center">
+      <div className="flex justify-center gap-2">
         <BrandLogo href="/" />
       </div>
 

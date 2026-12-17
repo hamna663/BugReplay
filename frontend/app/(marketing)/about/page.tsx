@@ -31,7 +31,7 @@ export default function AboutPage() {
             behind every fix.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
-            <ButtonLink href="/dashboard" variant="primary" size="md" iconRight="arrow">
+            <ButtonLink href="/signup" variant="primary" size="md" iconRight="arrow">
               Get Started
             </ButtonLink>
             <ButtonLink href="/features" variant="ghost" size="md">

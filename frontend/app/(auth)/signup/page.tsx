@@ -135,8 +135,8 @@ export default function SignupPage() {
   ];
 
   return (
-    <div className="glass-elevated mx-auto w-full max-w-[640px] rounded-3xl p-8 sm:p-11">
-      <div className="flex justify-center">
+    <div className="glass-elevated relative mx-auto w-full max-w-[640px] rounded-3xl p-8 sm:p-11">
+      <div className="flex justify-center gap-2">
         <BrandLogo href="/" />
       </div>
 

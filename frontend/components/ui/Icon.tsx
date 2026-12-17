@@ -35,6 +35,7 @@ export type IconName =
   | "plus"
   | "x"
   | "eye"
+  | "home"
   | "sun"
   | "moon"
   | "chevron-down";
@@ -322,6 +323,14 @@ export function Icon({ name, size = 20, className = "" }: IconProps) {
         <svg {...common}>
           <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
           <circle cx="12" cy="12" r="3" />
+        </svg>
+      );
+    case "home":
+      return (
+        <svg {...common}>
+          <path d="m3 10 9-7 9 7" />
+          <path d="M5 9v12h14V9" />
+          <path d="M9 21v-7h6v7" />
         </svg>
       );
     case "sun":

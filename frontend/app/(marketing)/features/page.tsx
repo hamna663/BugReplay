@@ -266,7 +266,7 @@ export default function FeaturesPage() {
               See the whole workflow in action.
             </h2>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <ButtonLink href="/dashboard" variant="primary" size="md" iconRight="arrow">
+              <ButtonLink href="/signup" variant="primary" size="md" iconRight="arrow">
                 Get Started
               </ButtonLink>
               <ButtonLink

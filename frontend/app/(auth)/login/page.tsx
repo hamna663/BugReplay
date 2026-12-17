@@ -17,7 +17,9 @@ export default function LoginPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [githubLoading, setGithubLoading] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>(
+    {},
+  );
 
   const validate = (nextEmail: string, nextPassword: string) => {
     const next: { email?: string; password?: string } = {};
@@ -64,16 +66,17 @@ export default function LoginPage() {
     }, 450);
   };
 
+  const newLocal = "h-px flex-1 bg-(--border-subtle)";
   return (
-    <div className="glass-elevated mx-auto w-full max-w-[440px] rounded-3xl p-8 sm:p-11">
+    <div className="glass-elevated relative mx-auto w-full max-w-110 rounded-3xl p-8 sm:p-11">
       <div className="flex justify-center">
         <BrandLogo href="/" />
       </div>
 
-      <h1 className="mt-7 font-display text-[32px] font-bold leading-tight text-[var(--text-primary)] sm:text-[34px]">
+      <h1 className="mt-7 font-display text-[32px] font-bold leading-tight text-(--text-primary) sm:text-[34px]">
         Welcome Back
       </h1>
-      <p className="mt-2 text-[15px] text-[var(--text-secondary)]">
+      <p className="mt-2 text-[15px] text-(--text-secondary)">
         Sign in to your account
       </p>
 
@@ -102,7 +105,7 @@ export default function LoginPage() {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="cursor-pointer text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+              className="cursor-pointer text-(--text-muted) transition-colors hover:text-(--text-primary)"
             >
               <Icon name="eye" size={17} />
             </button>
@@ -110,18 +113,18 @@ export default function LoginPage() {
         />
 
         <div className="flex items-center justify-between text-[13px]">
-          <label className="inline-flex cursor-pointer items-center gap-2.5 text-[var(--text-secondary)]">
+          <label className="inline-flex cursor-pointer items-center gap-2.5 text-(--text-secondary)">
             <input
               type="checkbox"
               checked={remember}
               onChange={(e) => setRemember(e.target.checked)}
-              className="h-4 w-4 rounded border-[var(--border-input)] accent-[#0891b2]"
+              className="h-4 w-4 rounded border-(--border-input) accent-[#0891b2]"
             />
             <span>Remember me</span>
           </label>
           <Link
             href="/forgot-password"
-            className="font-medium text-[var(--text-primary)] hover:text-[#22d3ee]"
+            className="font-medium text-(--text-primary) hover:text-[#22d3ee]"
           >
             Forgot Password?
           </Link>
@@ -139,11 +142,11 @@ export default function LoginPage() {
       </form>
 
       <div className="my-6 flex items-center gap-3">
-        <span className="h-px flex-1 bg-[var(--border-subtle)]" />
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+        <span className="h-px flex-1 bg-(--border-subtle)" />
+        <span className="font-mono text-[11px] uppercase tracking-wider text-(--text-muted)">
           OR CONTINUE WITH
         </span>
-        <span className="h-px flex-1 bg-[var(--border-subtle)]" />
+        <span className={newLocal} />
       </div>
 
       <Button
@@ -158,11 +161,11 @@ export default function LoginPage() {
         {githubLoading ? "Connecting to GitHub…" : "Continue with GitHub"}
       </Button>
 
-      <p className="mt-6 text-center text-[14px] text-[var(--text-secondary)]">
+      <p className="mt-6 text-center text-[14px] text-(--text-secondary)">
         Don’t have an account?{" "}
         <Link
           href="/signup"
-          className="font-medium text-[var(--text-primary)] hover:text-[#22d3ee]"
+          className="font-medium text-(--text-primary) hover:text-[#22d3ee]"
         >
           Sign up
         </Link>

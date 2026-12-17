@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BrandLogo, Button, InputField } from "@/components/ui/Primitives";
 import { Icon } from "@/components/ui/Icon";
+import Link from "next/link";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -26,7 +27,7 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="glass-elevated mx-auto w-full max-w-[460px] rounded-3xl p-8 sm:p-11">
-      <div className="flex justify-center">
+      <div className="flex justify-center gap-2">
         <BrandLogo href="/" />
       </div>
 

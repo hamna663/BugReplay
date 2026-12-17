@@ -66,7 +66,7 @@ export default function LandingPage() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <ButtonLink href="/dashboard" variant="primary" size="md" iconRight="arrow">
+              <ButtonLink href="/signup" variant="primary" size="md" iconRight="arrow">
                 Get Started
               </ButtonLink>
               <ButtonLink href="/features" variant="ghost" size="md">

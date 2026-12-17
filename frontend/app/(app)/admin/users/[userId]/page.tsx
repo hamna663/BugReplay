@@ -7,7 +7,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { Badge, Button, IconTile } from "@/components/ui/Primitives";
 import { Icon } from "@/components/ui/Icon";
 import { useWorkspace } from "@/components/WorkspaceProvider";
-import { statusBadgeStyle, type UserRole } from "@/lib/mock-data";
+import { statusBadgeStyle, TeamMember, type UserRole } from "@/lib/mock-data";
 
 export default function UserDetailsPage() {
   const params = useParams<{ userId: string }>();
@@ -27,7 +27,12 @@ export default function UserDetailsPage() {
   const userTeams = getUserTeams(user.id);
 
   const cycleRole = () => {
-    const order: UserRole[] = ["MANAGER", "DEVELOPER", "VIEWER", "ADMINISTRATOR"];
+    const order: UserRole[] = [
+      "MANAGER",
+      "DEVELOPER",
+      "VIEWER",
+      "ADMINISTRATOR",
+    ];
     const next = order[(order.indexOf(user.role) + 1) % order.length];
     updateUserRole(user.id, next);
   };
@@ -56,11 +61,13 @@ export default function UserDetailsPage() {
               onClick={() =>
                 updateUserStatus(
                   user.id,
-                  user.status === "ACTIVE" ? "DEACTIVATED" : "ACTIVE"
+                  user.status === "ACTIVE" ? "DEACTIVATED" : "ACTIVE",
                 )
               }
             >
-              {user.status === "ACTIVE" ? "Deactivate Account" : "Activate Account"}
+              {user.status === "ACTIVE"
+                ? "Deactivate Account"
+                : "Activate Account"}
             </Button>
           )}
           <Link
@@ -108,7 +115,11 @@ export default function UserDetailsPage() {
                       "VIEWER",
                     ] as UserRole[]
                   ).map((r) => (
-                    <option key={r} value={r} className="bg-[#0b1120] text-white">
+                    <option
+                      key={r}
+                      value={r}
+                      className="bg-[#0b1120] text-white"
+                    >
                       {r}
                     </option>
                   ))}
@@ -144,7 +155,7 @@ export default function UserDetailsPage() {
                 <h2 className="font-display text-[18px] font-bold text-[var(--text-primary)]">
                   Team Memberships
                 </h2>
-                <p className="mt-0.5 text-[13px] text-[var(--text-secondary)]">
+                <p className="mt-0.5 text-[13px] text-(--text-secondary)">
                   A person can belong to multiple teams simultaneously.
                 </p>
               </div>
@@ -152,7 +163,10 @@ export default function UserDetailsPage() {
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {teams.map((t) => {
-                const active = t.memberIds.includes(user.id);
+                const active = t.members.includes({
+                  userId: user.id,
+                  role: user.role,
+                } as TeamMember);
                 return canManageTeamsAndUsers ? (
                   <button
                     key={t.id}

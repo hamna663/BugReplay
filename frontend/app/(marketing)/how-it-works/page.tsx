@@ -79,7 +79,7 @@ export default function HowItWorksPage() {
             <ButtonLink href="/features" variant="ghost" size="md">
               Explore Features
             </ButtonLink>
-            <ButtonLink href="/dashboard" variant="primary" size="md" iconRight="arrow">
+            <ButtonLink href="/signup" variant="primary" size="md" iconRight="arrow">
               Get Started
             </ButtonLink>
           </div>
